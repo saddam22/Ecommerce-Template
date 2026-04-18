@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Banner + Hot Category</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        let currentBanner = 0;
+        const banners = [{
+            image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=80',
+            title: 'Best Smartphone & Gadget Deals'
+        }, {
+            image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1400&q=80',
+            title: 'Premium Fashion Collection'
+        }, {
+            image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80',
+            title: 'Headphone Special Deal'
+        }];
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const img = document.getElementById('bannerImage');
+            const title = document.getElementById('bannerTitle');
+            const dots = document.querySelectorAll('.banner-dot');
+
+            function updateBanner() {
+                if (!img || !title) return;
+                img.src = banners[currentBanner].image;
+                title.textContent = banners[currentBanner].title;
+
+                dots.forEach((dot, index) => {
+                    dot.classList.remove('w-10', 'bg-green-400');
+                    dot.classList.remove('w-3', 'bg-white/30');
+
+                    if (index === currentBanner) {
+                        dot.classList.add('w-10', 'bg-green-400');
+                    } else {
+                        dot.classList.add('w-3', 'bg-white/30');
+                    }
+                });
+            }
+
+            updateBanner();
+
+            setInterval(() => {
+                currentBanner = (currentBanner + 1) % banners.length;
+                updateBanner();
+            }, 3000);
+
+            let offerSeconds = 12 * 60 * 60 + 45 * 60 + 18;
+
+            setInterval(() => {
+                const hours = String(Math.floor(offerSeconds / 3600)).padStart(2, '0');
+                const minutes = String(Math.floor((offerSeconds % 3600) / 60)).padStart(2, '0');
+                const seconds = String(offerSeconds % 60).padStart(2, '0');
+
+                document.querySelectorAll('.offer-hours').forEach(el => el.textContent = hours);
+                document.querySelectorAll('.offer-minutes').forEach(el => el.textContent = minutes);
+                document.querySelectorAll('.offer-seconds').forEach(el => el.textContent = seconds);
+
+                if (offerSeconds > 0) offerSeconds--;
+            }, 1000);
+
+            document.querySelectorAll('[data-slider]').forEach((slider) => {
+                const track = slider.querySelector('.slider-track');
+                const cards = slider.querySelectorAll('.slide-card');
+                const next = slider.querySelector('.next-btn');
+                const prev = slider.querySelector('.prev-btn');
+                let index = 0;
+
+                if (!track || cards.length === 0) return;
+
+                function move() {
+                    track.style.transform = `translateX(-${index * 100}%)`;
+                }
+
+                if (next) {
+                    next.addEventListener('click', () => {
+                        index = (index + 1) % cards.length;
+                        move();
+                    });
+                }
+
+                if (prev) {
+                    prev.addEventListener('click', () => {
+                        index = (index - 1 + cards.length) % cards.length;
+                        move();
+                    });
+                }
+            });
+        });
+    </script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- Top Contact Bar -->
+    <div class="border-b border-white/10 bg-black/30 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-3 text-sm md:flex-row">
+            <div class="flex flex-wrap items-center gap-4 text-slate-300">
+                <div class="flex items-center gap-2">
+                    <span class="text-green-400">📞</span>
+                    <span>+880 1234-567890</span>
+                </div>
+                <div class="hidden h-4 w-px bg-white/20 md:block"></div>
+                <div class="flex items-center gap-2">
+                    <span class="text-green-400">✉️</span>
+                    <span>support@shopnova.com</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-green-500/20">f</a>
+                <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-pink-500/20">i</a>
+                <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-sky-500/20">t</a>
+                <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-red-500/20">▶</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-2xl">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
+
+            <!-- Left Side -->
+            <div class="flex items-center gap-4">
+                <button onclick="document.getElementById('sidebar').classList.remove('-translate-x-full');document.getElementById('overlay').classList.remove('hidden')" class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 hover:border-green-400/50 hover:bg-green-500/10">
+          <div class="space-y-1.5">
+            <div class="h-1 w-1 rounded-full bg-white"></div>
+            <div class="h-1 w-1 rounded-full bg-white"></div>
+            <div class="h-1 w-1 rounded-full bg-white"></div>
+          </div>
+        </button>
+
+                <div class="flex items-center gap-3">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-green-400 to-emerald-600 text-xl font-black">
+                        S
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">ShopNova</h1>
+                        <p class="text-xs text-slate-400">Smart Ecommerce Store</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="w-full max-w-2xl md:flex-1">
+                <div class="mt-3 flex h-12 w-full items-center overflow-hidden rounded-3xl border border-white/10 bg-white/10 backdrop-blur-2xl md:mt-0 md:h-14">
+                    <div class="px-5 text-white">🔍</div>
+                    <input type="text" placeholder="Search products, brands, categories..." class="h-full flex-1 bg-transparent px-2 text-white placeholder:text-slate-400 focus:outline-none">
+                    <button class="m-1 flex h-12 w-14 items-center justify-center rounded-2xl bg-green-500 text-xl text-white hover:bg-green-600">
+            ➜
+          </button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div id="overlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm">
+        <div id="sidebar" class="absolute left-0 top-0 h-full w-[310px] -translate-x-full overflow-y-auto border-r border-white/10 bg-slate-950 p-6 transition duration-300">
+
+            <div class="mb-8 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-green-400 to-emerald-600 font-bold">
+                        S
+                    </div>
+                    <div>
+                        <h2 class="font-semibold">ShopNova</h2>
+                        <p class="text-xs text-slate-400">Welcome Back</p>
+                    </div>
+                </div>
+
+                <button onclick="document.getElementById('sidebar').classList.add('-translate-x-full');document.getElementById('overlay').classList.add('hidden')" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-red-500/20">
+          ✕
+        </button>
+            </div>
+
+            <div class="mb-8 rounded-3xl border border-white/10 bg-white/5 p-5">
+                <div class="mb-4 flex items-center gap-3">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/20 text-2xl text-green-400">👤</div>
+                    <div>
+                        <h3 class="font-semibold">Guest User</h3>
+                        <p class="text-sm text-slate-400">Login to continue</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="rounded-2xl bg-green-500 py-3 font-semibold hover:bg-green-600">Login</button>
+                    <button class="rounded-2xl border border-white/10 bg-white/5 py-3 font-semibold hover:bg-white/10">Register</button>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t border-white/10 pt-6">
+                <h4 class="mb-4 text-sm font-semibold uppercase tracking-widest text-slate-400">Menu</h4>
+
+                <nav class="space-y-2">
+                    <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-4 hover:bg-white/5 hover:text-green-400">
+                        <span>Home</span><span>→</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-4 hover:bg-white/5 hover:text-green-400">
+                        <span>Flash Sale</span><span>→</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-4 hover:bg-white/5 hover:text-green-400">
+                        <span>Blogs</span><span>→</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-4 hover:bg-white/5 hover:text-green-400">
+                        <span>All Brands</span><span>→</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-4 hover:bg-white/5 hover:text-green-400">
+                        <span>All Categories</span><span>→</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-4 hover:bg-white/5 hover:text-green-400">
+                        <span>Contact Us</span><span>→</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner + Offer Section -->
+    <section class="mx-auto mt-8 grid max-w-7xl grid-cols-1 gap-6 px-4 lg:grid-cols-[2fr_1fr]">
+
+        <!-- Left Banner -->
+        <div class="relative overflow-hidden rounded-[32px] border border-white/10 bg-slate-900">
+            <img id="bannerImage" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1400&q=80" class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute inset-0 bg-black/45"></div>
+
+            <div class="relative z-10 flex min-h-[420px] flex-col justify-between p-8">
+                <div class="max-w-2xl pt-6">
+                    <span class="inline-flex rounded-full border border-green-400/30 bg-green-500/10 px-4 py-1 text-sm text-green-300 backdrop-blur-xl">Mega Summer Sale</span>
+                    <h1 id="bannerTitle" class="mt-6 text-4xl font-black leading-tight md:text-5xl lg:text-6xl">Up To 70% Off On Fashion & Electronics</h1>
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <button class="rounded-2xl bg-green-500 px-7 py-4 font-semibold text-white hover:bg-green-600">Shop Now</button>
+                        <button class="rounded-2xl border border-white/20 bg-white/10 px-7 py-4 font-semibold backdrop-blur-xl hover:bg-white/20">Contact</button>
+                    </div>
+                </div>
+
+                <div class="flex items-end justify-between">
+                    <div class="flex gap-3">
+                        <span class="banner-dot h-3 w-10 rounded-full bg-green-400"></span>
+                        <span class="banner-dot h-3 w-3 rounded-full bg-white/30"></span>
+                        <span class="banner-dot h-3 w-3 rounded-full bg-white/30"></span>
+                    </div>
+
+                    <button onclick="document.getElementById('quickMenu').classList.toggle('hidden')" class="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-slate-900/90 text-2xl backdrop-blur-2xl hover:bg-green-500/20 md:right-8">⇆</button>
+                </div>
+
+                <div id="quickMenu" class="fixed bottom-40 right-4 z-40 hidden w-64 space-y-3 md:right-8">
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>All Categories</span><span>📂</span></button>
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Flash Sale</span><span>⚡</span></button>
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Today's Deal</span><span>🔥</span></button>
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Auctions</span><span>🏷️</span></button>
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>New Arrivals</span><span>🆕</span></button>
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Best Sellers</span><span>⭐</span></button>
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Top Brands</span><span>🏆</span></button>
+                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Contact Us</span><span>📞</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Offer Side -->
+        <div class="flex flex-col gap-6">
+
+            <!-- Flash Offer -->
+            <div class="rounded-[30px] border border-white/10 bg-gradient-to-br from-orange-500/20 to-red-500/10 p-6 backdrop-blur-2xl">
+                <span class="inline-flex rounded-full bg-orange-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-orange-300">
+          Flash Offer
+        </span>
+
+                <h2 class="mt-4 text-3xl font-bold leading-tight">
+                    Headphones Special Deal
+                </h2>
+
+                <p class="mt-3 text-sm leading-6 text-slate-300">
+                    Limited time offer with countdown timer.
+                </p>
+
+                <!-- Timer -->
+                <div class="mt-6 grid grid-cols-4 gap-3 text-center">
+                    <div class="rounded-2xl border border-white/10 bg-white/5 py-4 backdrop-blur-xl">
+                        <div class="text-2xl font-bold">12</div>
+                        <div class="mt-1 text-xs uppercase text-slate-400">Hours</div>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-white/5 py-4 backdrop-blur-xl">
+                        <div class="text-2xl font-bold">45</div>
+                        <div class="mt-1 text-xs uppercase text-slate-400">Min</div>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-white/5 py-4 backdrop-blur-xl">
+                        <div class="text-2xl font-bold">18</div>
+                        <div class="mt-1 text-xs uppercase text-slate-400">Sec</div>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-white/5 py-4 backdrop-blur-xl">
+                        <div class="text-2xl font-bold text-green-400">70%</div>
+                        <div class="mt-1 text-xs uppercase text-slate-400">OFF</div>
+                    </div>
+                </div>
+
+                <button class="mt-6 w-full rounded-2xl bg-green-500 py-4 font-semibold text-white transition duration-300 hover:bg-green-600">
+          Grab Deal
+        </button>
+            </div>
+
+            <!-- Small Offer -->
+            <div class="rounded-[30px] border border-white/10 bg-gradient-to-br from-cyan-500/20 to-slate-900 p-6 backdrop-blur-2xl">
+                <span class="text-sm font-semibold uppercase tracking-widest text-cyan-300">
+          New Arrival
+        </span>
+
+                <h2 class="mt-3 text-3xl font-bold">
+                    Smart Watch Collection
+                </h2>
+
+                <p class="mt-3 text-sm leading-6 text-slate-300">
+                    Stylish, modern and premium smart watches now available.
+                </p>
+
+                <button class="mt-6 rounded-2xl border border-cyan-400/30 bg-cyan-500/10 px-6 py-3 font-semibold text-cyan-300 transition duration-300 hover:bg-cyan-500/20">
+          View Collection
+        </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Hot Categories -->
+    <section class="mx-auto mt-10 max-w-7xl px-4 pb-10">
+
+        <div class="mb-6">
+            <h2 class="text-3xl font-bold">Hot Categories</h2>
+            <p class="mt-2 text-slate-400">Trending categories selected for you</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
+
+            <!-- Left Grid -->
+            <div class="rounded-[32px] border border-white/10 bg-white/5 p-6 backdrop-blur-2xl">
+                <div class="grid grid-cols-2 gap-5 md:grid-cols-3">
+
+                    <div class="rounded-3xl justify-center border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">🔥</div>
+                        <h3 class="text-lg font-semibold">Fashion</h3>
+                        <p class="mt-1 text-sm text-slate-400">120+ Products</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">📱</div>
+                        <h3 class="text-lg font-semibold">Electronics</h3>
+                        <p class="mt-1 text-sm text-slate-400">90+ Products</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">💄</div>
+                        <h3 class="text-lg font-semibold">Beauty</h3>
+                        <p class="mt-1 text-sm text-slate-400">80+ Products</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">👟</div>
+                        <h3 class="text-lg font-semibold">Shoes</h3>
+                        <p class="mt-1 text-sm text-slate-400">140+ Products</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">🎮</div>
+                        <h3 class="text-lg font-semibold">Gaming</h3>
+                        <p class="mt-1 text-sm text-slate-400">65+ Products</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">🛋️</div>
+                        <h3 class="text-lg font-semibold">Furniture</h3>
+                        <p class="mt-1 text-sm text-slate-400">55+ Products</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Small Sidebar -->
+            <div class="flex flex-col gap-6">
+
+                <div class="rounded-[30px] border border-white/10 bg-gradient-to-br from-pink-500/15 to-rose-500/10 p-6 backdrop-blur-2xl">
+                    <span class="text-sm font-semibold uppercase tracking-widest text-pink-300">Top Brand</span>
+                    <h3 class="mt-3 text-3xl font-bold">Apple Devices</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-300">
+                        Latest iPhone, iPad and accessories collection.
+                    </p>
+                    <button class="mt-6 rounded-2xl bg-pink-500/20 px-6 py-3 font-semibold text-pink-300 transition duration-300 hover:bg-pink-500/30">
+            Shop Brand
+          </button>
+                </div>
+
+                <div class="rounded-[30px] border border-white/10 bg-gradient-to-br from-violet-500/15 to-indigo-500/10 p-6 backdrop-blur-2xl">
+                    <span class="text-sm font-semibold uppercase tracking-widest text-violet-300">Weekly Offer</span>
+                    <h3 class="mt-3 text-3xl font-bold">Extra 25% Discount</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-300">
+                        Use coupon code SAVE25 on your first order.
+                    </p>
+                    <button class="mt-6 rounded-2xl bg-violet-500/20 px-6 py-3 font-semibold text-violet-300 transition duration-300 hover:bg-violet-500/30">
+            Claim Now
+          </button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Categories + Brands + Featured Section -->
+    <section class="mx-auto mt-12 max-w-7xl px-4">
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl lg:col-span-1">
+                <h2 class="mb-5 text-2xl font-bold">Categories</h2>
+                <div class="space-y-3">
+                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Fashion</div>
+                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Electronics</div>
+                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Beauty</div>
+                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Gaming</div>
+                </div>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl lg:col-span-2">
+                <div class="mb-5 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold">Featured Categories</h2>
+                    <div class="flex gap-2">
+                        <button class="rounded-full bg-white/10 p-3">←</button>
+                        <button class="rounded-full bg-white/10 p-3">→</button>
+                    </div>
+                </div>
+                <div class="grid gap-4 md:grid-cols-4">
+                    <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" class="h-44 w-full object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold">Phones</h3>
+                            <p class="mt-1 text-sm text-slate-400">Premium Smartphones</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70">
+                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=600&q=80" class="h-44 w-full object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold">Fashion</h3>
+                            <p class="mt-1 text-sm text-slate-400">Trending Collection</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80" class="h-44 w-full object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold">Laptop</h3>
+                            <p class="mt-1 text-sm text-slate-400">Gaming & Work</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" class="h-44 w-full object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold">Shoes</h3>
+                            <p class="mt-1 text-sm text-slate-400">Latest Sneakers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="mx-auto mt-10 max-w-7xl px-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div class="mb-6 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">Featured Products</h2>
+                <div class="flex gap-2">
+                    <button class="rounded-full bg-white/10 p-3">←</button>
+                    <button class="rounded-full bg-white/10 p-3">→</button>
+                </div>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-4">
+                <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" class="h-44 w-full rounded-2xl object-cover">
+                    <h3 class="mt-4 text-lg font-semibold">Wireless Headphone</h3>
+                    <p class="mt-1 text-green-400">$120</p>
+                </div>
+
+                <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80" class="h-44 w-full rounded-2xl object-cover">
+                    <h3 class="mt-4 text-lg font-semibold">Gaming Mouse</h3>
+                    <p class="mt-1 text-green-400">$45</p>
+                </div>
+
+                <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80" class="h-44 w-full rounded-2xl object-cover">
+                    <h3 class="mt-4 text-lg font-semibold">Smart Watch</h3>
+                    <p class="mt-1 text-green-400">$89</p>
+                </div>
+
+                <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" class="h-44 w-full rounded-2xl object-cover">
+                    <h3 class="mt-4 text-lg font-semibold">Sneakers</h3>
+                    <p class="mt-1 text-green-400">$150</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+    </div>
+    </section>
+
+    <!-- Brands + Featured Products Slider -->
+    <section class="mx-auto mt-10 max-w-7xl px-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div class="mb-6 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">Featured Products</h2>
+                <div class="flex gap-2">
+                    <button class="rounded-full bg-white/10 p-3">←</button>
+                    <button class="rounded-full bg-white/10 p-3">→</button>
+                </div>
+            </div>
+            <div class="grid gap-5 md:grid-cols-4">
+                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <div class="h-40 rounded-2xl bg-slate-800"></div>
+                    <h3 class="mt-4 font-semibold">Wireless Headphone</h3>
+                    <p class="mt-1 text-green-400">$120</p>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <div class="h-40 rounded-2xl bg-slate-800"></div>
+                    <h3 class="mt-4 font-semibold">Gaming Mouse</h3>
+                    <p class="mt-1 text-green-400">$45</p>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <div class="h-40 rounded-2xl bg-slate-800"></div>
+                    <h3 class="mt-4 font-semibold">Smart Watch</h3>
+                    <p class="mt-1 text-green-400">$89</p>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                    <div class="h-40 rounded-2xl bg-slate-800"></div>
+                    <h3 class="mt-4 font-semibold">Sneakers</h3>
+                    <p class="mt-1 text-green-400">$150</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Selling + Today Sale -->
+    <section class="mx-auto mt-10 grid max-w-7xl gap-6 px-4 lg:grid-cols-2">
+        <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-orange-500/20 to-red-500/10 p-6">
+            <h2 class="mb-5 text-2xl font-bold">Best Selling</h2>
+            <div class="space-y-4">
+                <div class="rounded-2xl bg-slate-900/70 p-4">iPhone 17 Pro</div>
+                <div class="rounded-2xl bg-slate-900/70 p-4">Gaming Laptop</div>
+                <div class="rounded-2xl bg-slate-900/70 p-4">AirPods Max</div>
+            </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-green-500/20 to-emerald-500/10 p-6">
+            <h2 class="mb-5 text-2xl font-bold">Today's Sale</h2>
+            <div class="space-y-4">
+                <div class="rounded-2xl bg-slate-900/70 p-4">50% Off Fashion</div>
+                <div class="rounded-2xl bg-slate-900/70 p-4">Smart Watch Deal</div>
+                <div class="rounded-2xl bg-slate-900/70 p-4">Laptop Discount</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotion Ads -->
+    <section class="mx-auto mt-10 max-w-7xl px-4">
+        <div class="grid gap-6 md:grid-cols-3">
+            <div class="rounded-3xl bg-gradient-to-br from-pink-500/20 to-rose-500/10 p-8">Promotion Ad 1</div>
+            <div class="rounded-3xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 p-8">Promotion Ad 2</div>
+            <div class="rounded-3xl bg-gradient-to-br from-violet-500/20 to-indigo-500/10 p-8">Promotion Ad 3</div>
+        </div>
+    </section>
+
+    <!-- Auctions -->
+    <section class="mx-auto mt-10 max-w-7xl px-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <h2 class="mb-6 text-2xl font-bold">Auctions</h2>
+            <div class="grid gap-5 md:grid-cols-3">
+                <div class="h-56 rounded-3xl bg-slate-800 hover:scale-105"></div>
+                <div class="h-56 rounded-3xl bg-slate-800 hover:scale-105"></div>
+                <div class="h-56 rounded-3xl bg-slate-800 hover:scale-105"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auction Products + Classified Ads + Preorder -->
+    <section class="mx-auto mt-10 max-w-7xl space-y-10 px-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <h2 class="mb-6 text-2xl font-bold">Auction Products</h2>
+            <div class="grid gap-5 md:grid-cols-4">
+                <div class="rounded-2xl bg-slate-900/70 p-5">Auction Item 1</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">Auction Item 2</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">Auction Item 3</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">Auction Item 4</div>
+            </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <h2 class="mb-6 text-2xl font-bold">Classified Ads</h2>
+            <div class="grid gap-5 md:grid-cols-3">
+                <div class="rounded-2xl bg-slate-900/70 p-5">Used Laptop</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">Old Camera</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">Bike Sale</div>
+            </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <h2 class="mb-6 text-2xl font-bold">Newest Pre-Order Products</h2>
+            <div class="grid gap-5 md:grid-cols-4">
+                <div class="rounded-2xl bg-slate-900/70 p-5">Upcoming Phone</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">New Console</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">Future Watch</div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">Preorder Laptop</div>
+            </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-gradient-to-r from-green-500/20 to-cyan-500/20 p-10 text-center text-3xl font-bold">Advertisement Banner</div>
+    </section>
+
+    <!-- Serial Products + Load More -->
+    <section class="mx-auto mt-10 max-w-7xl px-4 pb-16">
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-3xl font-bold">All Products</h2>
+            <button class="rounded-2xl bg-green-500 px-6 py-3 font-semibold hover:bg-green-600">Filter</button>
+        </div>
+
+        <div id="productGrid" class="grid gap-5 md:grid-cols-4">
+            <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                <div class="h-44 rounded-2xl bg-slate-800"></div>
+                <h3 class="mt-4">Product 1</h3>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                <div class="h-44 rounded-2xl bg-slate-800"></div>
+                <h3 class="mt-4">Product 2</h3>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                <div class="h-44 rounded-2xl bg-slate-800"></div>
+                <h3 class="mt-4">Product 3</h3>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
+                <div class="h-44 rounded-2xl bg-slate-800"></div>
+                <h3 class="mt-4">Product 4</h3>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <button onclick="for(let i=5;i<=8;i++){document.getElementById('productGrid').innerHTML += '<div class=\'rounded-3xl border border-white/10 bg-slate-900/80 p-4\'><div class=\'h-44 rounded-2xl bg-slate-800\'></div><h3 class=\'mt-4\'>New Product '+i+'</h3></div>'}"
+                class="rounded-2xl bg-white/10 px-8 py-4 font-semibold hover:bg-green-500/20">
+        Load More
+      </button>
+        </div>
+    </section>
+    <!-- Payment Methods -->
+    <section class="mx-auto mt-12 max-w-7xl px-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div class="mb-5 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">Secure Payment Methods
+                    <div class="mt-4 grid grid-cols-3 gap-3 md:grid-cols-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/BKash_Logo.svg/320px-BKash_Logo.svg.png" class="h-10 rounded-xl bg-white p-2">
+                        <img src="https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png" class="h-10 rounded-xl bg-white p-2">
+                        <img src="https://seeklogo.com/images/D/dutch-bangla-rocket-logo-3F0A14A5C4-seeklogo.com.png" class="h-10 rounded-xl bg-white p-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" class="h-10 rounded-xl bg-white p-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" class="h-10 rounded-xl bg-white p-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="h-10 rounded-xl bg-white p-2">
+                    </div>
+                </h2>
+                <span class="text-sm text-slate-400">100% Safe Checkout</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-6">
+                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">bKash</div>
+                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">Nagad</div>
+                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">Rocket</div>
+                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">Visa</div>
+                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">MasterCard</div>
+                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">PayPal</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-14 border-t border-white/10 bg-slate-950/90 pb-32 pt-14">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-2 lg:grid-cols-4">
+            <div>
+                <div class="mb-5 flex items-center gap-3">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-green-400 to-emerald-600 text-xl font-black">S</div>
+                    <div>
+                        <h3 class="text-xl font-bold">ShopNova</h3>
+                        <p class="text-sm text-slate-400">Smart Ecommerce Store</p>
+                    </div>
+                </div>
+                <p class="max-w-xs text-sm leading-7 text-slate-400">
+                    Modern ecommerce marketplace with deals, auctions, flash sales and premium products.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="mb-5 text-lg font-semibold">Quick Links</h3>
+                <div class="space-y-3 text-slate-400">
+                    <a href="#" class="block hover:text-green-400">Home</a>
+                    <a href="#" class="block hover:text-green-400">Flash Sale</a>
+                    <a href="#" class="block hover:text-green-400">Auctions</a>
+                    <a href="#" class="block hover:text-green-400">Blogs</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="mb-5 text-lg font-semibold">Customer Service</h3>
+                <div class="space-y-3 text-slate-400">
+                    <a href="#" class="block hover:text-green-400">Help Center</a>
+                    <a href="#" class="block hover:text-green-400">Track Order</a>
+                    <a href="#" class="block hover:text-green-400">Return Policy</a>
+                    <a href="#" class="block hover:text-green-400">Contact Us</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="mb-5 text-lg font-semibold">Newsletter</h3>
+                <p class="mb-4 text-sm text-slate-400">Get latest deals and updates.</p>
+                <div class="flex overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                    <input type="email" placeholder="Your Email" class="flex-1 bg-transparent px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none">
+                    <button class="bg-green-500 px-5 font-semibold hover:bg-green-600">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mx-auto mt-10 max-w-7xl border-t border-white/10 px-4 pt-6 text-center text-sm text-slate-500">
+            © 2026 ShopNova. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Fixed Bottom Navigation -->
+    <div class="fixed bottom-4 left-1/2 z-50 w-[95%] max-w-md -translate-y-1/2">
+        <div class="flex items-center justify-between rounded-full border border-white/10 bg-slate-900/90 px-4 py-3 shadow-2xl backdrop-blur-3xl">
+            <div class="flex items-center gap-5">
+                <button class="text-white/80">
+                    <span>🏠</span>
+                </button>
+                <button class="text-white/80">📂</button>
+
+                <button class="relative -mt-10 flex h-16 w-16 items-center justify-center rounded-full bg-green-500 shadow-[0_0_0_8px_rgba(34,197,94,0.25)]">
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl text-green-500">🛒</span>
+                </button>
+
+                <button class="text-white/80">💬</button>
+                <button class="text-white/80">👤</button>
+            </div>
+        </div>
+
+        <div id="bottomQuickMenu" class="mt-3 hidden space-y-3 rounded-3xl border border-white/10 bg-slate-900/95 p-4 backdrop-blur-3xl">
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>All Categories</span><span>📂</span>
+            </button>
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>Flash Sale</span><span>⚡</span>
+            </button>
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>Today's Deal</span><span>🔥</span>
+            </button>
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>Auctions</span><span>🏷️</span>
+            </button>
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>New Arrivals</span><span>🆕</span>
+            </button>
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>Best Sellers</span><span>⭐</span>
+            </button>
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>Top Brands</span><span>🏆</span>
+            </button>
+            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
+                <span>Contact Us</span><span>📞</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let offerSeconds = 3600;
+        setInterval(() => {
+            offerSeconds--;
+            const h = Math.floor(offerSeconds / 3600);
+            const m = Math.floor((offerSeconds % 3600) / 60);
+            const s = offerSeconds % 60;
+            document.querySelectorAll('.offer-hours').forEach(e => e.textContent = String(h).padStart(2, '0'));
+            document.querySelectorAll('.offer-minutes').forEach(e => e.textContent = String(m).padStart(2, '0'));
+            document.querySelectorAll('.offer-seconds').forEach(e => e.textContent = String(s).padStart(2, '0'));
+        }, 1000);
+
+        document.querySelectorAll('[data-slider]').forEach(slider => {
+            const track = slider.querySelector('.slider-track');
+            const cards = slider.querySelectorAll('.slide-card');
+            let index = 0;
+            slider.querySelector('.next-btn') ? .addEventListener('click', () => {
+                index = (index + 1) % cards.length;
+                track.style.transform = `translateX(-${index*100}%)`;
+            });
+            slider.querySelector('.prev-btn') ? .addEventListener('click', () => {
+                index = (index - 1 + cards.length) % cards.length;
+                track.style.transform = `translateX(-${index*100}%)`;
+            });
+        });
+    </script>
+</body>
+
+</html>
