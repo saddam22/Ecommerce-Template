@@ -227,7 +227,7 @@
 
         <!-- Left Banner -->
         <div class="relative overflow-hidden rounded-[32px] border border-white/10 bg-slate-900">
-            <img id="bannerImage" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1400&q=80" class="absolute inset-0 h-full w-full object-cover">
+            <img id="bannerImage" src="https://harvestmywealth.com/wp-content/uploads/2014/05/Offer-Background.jpg" class="absolute inset-0 h-full w-full object-cover">
             <div class="absolute inset-0 bg-black/45"></div>
 
             <div class="relative z-10 flex min-h-[420px] flex-col justify-between p-8">
@@ -250,15 +250,41 @@
                     <button onclick="document.getElementById('quickMenu').classList.toggle('hidden')" class="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-slate-900/90 text-2xl backdrop-blur-2xl hover:bg-green-500/20 md:right-8">⇆</button>
                 </div>
 
-                <div id="quickMenu" class="fixed bottom-40 right-4 z-40 hidden w-64 space-y-3 md:right-8">
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>All Categories</span><span>📂</span></button>
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Flash Sale</span><span>⚡</span></button>
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Today's Deal</span><span>🔥</span></button>
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Auctions</span><span>🏷️</span></button>
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>New Arrivals</span><span>🆕</span></button>
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Best Sellers</span><span>⭐</span></button>
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Top Brands</span><span>🏆</span></button>
-                    <button class="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 backdrop-blur-2xl"><span>Contact Us</span><span>📞</span></button>
+                <div id="quickMenu" class="fixed bottom-40 left-4 z-40 flex flex-col gap-3 md:left-8">
+
+                    <!-- ITEM -->
+                    <button onclick="toggleMenu(this)" class="menu-item group flex items-center gap-0 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-4 backdrop-blur-2xl transition-all duration-300 overflow-hidden w-14 hover:w-56">
+
+        <span class="text-xl">📂</span>
+        <span class="ml-3 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300">
+            All Categories
+        </span>
+    </button>
+
+                    <button onclick="toggleMenu(this)" class="menu-item group flex items-center gap-0 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-4 backdrop-blur-2xl transition-all duration-300 overflow-hidden w-14 hover:w-56">
+
+        <span class="text-xl">⚡</span>
+        <span class="ml-3 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300">
+            Flash Sale
+        </span>
+    </button>
+
+                    <button onclick="toggleMenu(this)" class="menu-item group flex items-center gap-0 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-4 backdrop-blur-2xl transition-all duration-300 overflow-hidden w-14 hover:w-56">
+
+        <span class="text-xl">🔥</span>
+        <span class="ml-3 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300">
+            Today's Deal
+        </span>
+    </button>
+
+                    <button onclick="toggleMenu(this)" class="menu-item group flex items-center gap-0 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-4 backdrop-blur-2xl transition-all duration-300 overflow-hidden w-14 hover:w-56">
+
+        <span class="text-xl">🏷️</span>
+        <span class="ml-3 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300">
+            Auctions
+        </span>
+    </button>
+
                 </div>
             </div>
         </div>
@@ -343,43 +369,53 @@
             <!-- Left Grid -->
             <div class="rounded-[32px] border border-white/10 bg-white/5 p-6 backdrop-blur-2xl">
                 <div class="grid grid-cols-2 gap-5 md:grid-cols-3">
-
-                    <div class="rounded-3xl justify-center border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
-                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">🔥</div>
+                    <div class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">
+                            🔥
+                        </div>
                         <h3 class="text-lg font-semibold">Fashion</h3>
                         <p class="mt-1 text-sm text-slate-400">120+ Products</p>
                     </div>
 
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
-                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">📱</div>
+                    <div class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">
+                            📱
+                        </div>
                         <h3 class="text-lg font-semibold">Electronics</h3>
                         <p class="mt-1 text-sm text-slate-400">90+ Products</p>
                     </div>
 
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
-                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">💄</div>
+                    <div class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">
+                            💄
+                        </div>
                         <h3 class="text-lg font-semibold">Beauty</h3>
                         <p class="mt-1 text-sm text-slate-400">80+ Products</p>
                     </div>
 
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
-                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">👟</div>
+                    <div class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">
+                            👟
+                        </div>
                         <h3 class="text-lg font-semibold">Shoes</h3>
                         <p class="mt-1 text-sm text-slate-400">140+ Products</p>
                     </div>
 
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
-                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">🎮</div>
+                    <div class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">
+                            🎮
+                        </div>
                         <h3 class="text-lg font-semibold">Gaming</h3>
                         <p class="mt-1 text-sm text-slate-400">65+ Products</p>
                     </div>
 
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
-                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">🛋️</div>
+                    <div class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-green-400/40 hover:bg-green-500/10">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-500/10 text-2xl">
+                            🛋️
+                        </div>
                         <h3 class="text-lg font-semibold">Furniture</h3>
                         <p class="mt-1 text-sm text-slate-400">55+ Products</p>
                     </div>
-
                 </div>
             </div>
 
@@ -419,10 +455,25 @@
             <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl lg:col-span-1">
                 <h2 class="mb-5 text-2xl font-bold">Categories</h2>
                 <div class="space-y-3">
-                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Fashion</div>
-                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Electronics</div>
-                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Beauty</div>
-                    <div class="rounded-2xl bg-slate-900/70 p-4 hover:bg-green-500/10">Gaming</div>
+                    <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-green-500/10 hover:text-green-400">
+                        <span class="font-medium">Fashion</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-500/10 text-xl">👗</span>
+                    </a>
+
+                    <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-green-500/10 hover:text-green-400">
+                        <span class="font-medium">Electronics</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-xl">📱</span>
+                    </a>
+
+                    <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-green-500/10 hover:text-green-400">
+                        <span class="font-medium">Beauty</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 text-xl">💄</span>
+                    </a>
+
+                    <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-green-500/10 hover:text-green-400">
+                        <span class="font-medium">Gaming</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-xl">🎮</span>
+                    </a>
                 </div>
             </div>
 
@@ -517,64 +568,111 @@
     <section class="mx-auto mt-10 max-w-7xl px-4">
         <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
             <div class="mb-6 flex items-center justify-between">
-                <h2 class="text-2xl font-bold">Featured Products</h2>
+                <h2 class="text-2xl font-bold">Featured Categories</h2>
                 <div class="flex gap-2">
                     <button class="rounded-full bg-white/10 p-3">←</button>
                     <button class="rounded-full bg-white/10 p-3">→</button>
                 </div>
             </div>
             <div class="grid gap-5 md:grid-cols-4">
-                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
-                    <div class="h-40 rounded-2xl bg-slate-800"></div>
-                    <h3 class="mt-4 font-semibold">Wireless Headphone</h3>
+
+                <a href="#" class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4 transition hover:-translate-y-1 hover:border-green-400/40">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Wireless Headphone" class="h-40 w-full rounded-2xl object-cover">
+
+                    <h3 class="mt-4 text-lg font-semibold text-white">Wireless Headphone</h3>
                     <p class="mt-1 text-green-400">$120</p>
-                </div>
-                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
-                    <div class="h-40 rounded-2xl bg-slate-800"></div>
-                    <h3 class="mt-4 font-semibold">Gaming Mouse</h3>
+                </a>
+
+                <a href="#" class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4 transition hover:-translate-y-1 hover:border-green-400/40">
+                    <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80" alt="Gaming Mouse" class="h-40 w-full rounded-2xl object-cover">
+
+                    <h3 class="mt-4 text-lg font-semibold text-white">Gaming Mouse</h3>
                     <p class="mt-1 text-green-400">$45</p>
-                </div>
-                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
-                    <div class="h-40 rounded-2xl bg-slate-800"></div>
-                    <h3 class="mt-4 font-semibold">Smart Watch</h3>
+                </a>
+
+                <a href="#" class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4 transition hover:-translate-y-1 hover:border-green-400/40">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80" alt="Smart Watch" class="h-40 w-full rounded-2xl object-cover">
+
+                    <h3 class="mt-4 text-lg font-semibold text-white">Smart Watch</h3>
                     <p class="mt-1 text-green-400">$89</p>
-                </div>
-                <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-4">
-                    <div class="h-40 rounded-2xl bg-slate-800"></div>
-                    <h3 class="mt-4 font-semibold">Sneakers</h3>
+                </a>
+
+                <a href="#" class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-4 transition hover:-translate-y-1 hover:border-green-400/40">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Sneakers" class="h-40 w-full rounded-2xl object-cover">
+
+                    <h3 class="mt-4 text-lg font-semibold text-white">Sneakers</h3>
                     <p class="mt-1 text-green-400">$150</p>
-                </div>
+                </a>
+
             </div>
         </div>
     </section>
 
     <!-- Best Selling + Today Sale -->
     <section class="mx-auto mt-10 grid max-w-7xl gap-6 px-4 lg:grid-cols-2">
+        <!-- Best Selling -->
         <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-orange-500/20 to-red-500/10 p-6">
             <h2 class="mb-5 text-2xl font-bold">Best Selling</h2>
             <div class="space-y-4">
-                <div class="rounded-2xl bg-slate-900/70 p-4">iPhone 17 Pro</div>
-                <div class="rounded-2xl bg-slate-900/70 p-4">Gaming Laptop</div>
-                <div class="rounded-2xl bg-slate-900/70 p-4">AirPods Max</div>
+                <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-orange-500/10 hover:text-orange-300">
+                    <span class="font-medium">iPhone 17 Pro</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-xl">📱</span>
+                </a>
+                <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-orange-500/10 hover:text-orange-300">
+                    <span class="font-medium">Gaming Laptop</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-xl">💻</span>
+                </a>
+                <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-orange-500/10 hover:text-orange-300">
+                    <span class="font-medium">AirPods Max</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-xl">🎧</span>
+                </a>
             </div>
         </div>
 
+        <!-- Today's Sale -->
         <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-green-500/20 to-emerald-500/10 p-6">
             <h2 class="mb-5 text-2xl font-bold">Today's Sale</h2>
+
             <div class="space-y-4">
-                <div class="rounded-2xl bg-slate-900/70 p-4">50% Off Fashion</div>
-                <div class="rounded-2xl bg-slate-900/70 p-4">Smart Watch Deal</div>
-                <div class="rounded-2xl bg-slate-900/70 p-4">Laptop Discount</div>
+                <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-green-500/10 hover:text-green-300">
+                    <span class="font-medium">50% Off Fashion</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-500/10 text-xl">
+                    👗
+                </span>
+                </a>
+
+                <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-green-500/10 hover:text-green-300">
+                    <span class="font-medium">Smart Watch Deal</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-xl">
+                    ⌚
+                </span>
+                </a>
+
+                <a href="#" class="flex items-center justify-between rounded-2xl bg-slate-900/70 p-4 text-white transition hover:bg-green-500/10 hover:text-green-300">
+                    <span class="font-medium">Laptop Discount</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-xl">
+                    💻
+                </span>
+                </a>
             </div>
         </div>
+
     </section>
 
     <!-- Promotion Ads -->
     <section class="mx-auto mt-10 max-w-7xl px-4">
         <div class="grid gap-6 md:grid-cols-3">
-            <div class="rounded-3xl bg-gradient-to-br from-pink-500/20 to-rose-500/10 p-8">Promotion Ad 1</div>
-            <div class="rounded-3xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 p-8">Promotion Ad 2</div>
-            <div class="rounded-3xl bg-gradient-to-br from-violet-500/20 to-indigo-500/10 p-8">Promotion Ad 3</div>
+            <div class="rounded-3xl overflow-hidden border border-white/10">
+                <img src="https://img.freepik.com/premium-psd/fashion-sale-instagram-post-social-media-square-banner-template_636037-249.jpg?semt=ais_hybrid&w=740&q=80" alt="Promotion Ad 1" class="h-44 w-full object-cover transition duration-500 hover:scale-105">
+            </div>
+
+            <div class="rounded-3xl overflow-hidden border border-white/10">
+                <img src="https://cdn.shortpixel.ai/spio/ret_img,q_cdnize,to_webp,s_webp/dubaiborka.com.bd/wp-content/uploads/2025/03/hiranur-karchupi-borka-sky-goldArtboard-5@3x.webp" alt="Promotion Ad 2" class="h-44 w-full object-cover transition duration-500 hover:scale-105">
+            </div>
+
+            <div class="rounded-3xl overflow-hidden border border-white/10">
+                <img src="https://cdn.shortpixel.ai/spio/ret_img,q_cdnize,to_webp,s_webp/dubaiborka.com.bd/wp-content/uploads/2025/03/hiranur-karchupi-borka-sky-goldArtboard-3@3x.webp" alt="Promotion Ad 3" class="h-44 w-full object-cover transition duration-500 hover:scale-105">
+            </div>
         </div>
     </section>
 
@@ -583,9 +681,17 @@
         <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
             <h2 class="mb-6 text-2xl font-bold">Auctions</h2>
             <div class="grid gap-5 md:grid-cols-3">
-                <div class="h-56 rounded-3xl bg-slate-800 hover:scale-105"></div>
-                <div class="h-56 rounded-3xl bg-slate-800 hover:scale-105"></div>
-                <div class="h-56 rounded-3xl bg-slate-800 hover:scale-105"></div>
+                <div class="h-56 rounded-3xl overflow-hidden hover:scale-105 transition">
+                    <img src="https://images.pexels.com/photos/31734489/pexels-photo-31734489.jpeg?cs=srgb&dl=pexels-sabbir-bhuiyan-1747552532-31734489.jpg&fm=jpg" class="w-full h-full object-cover" />
+                </div>
+
+                <div class="h-56 rounded-3xl overflow-hidden hover:scale-105 transition">
+                    <img src="https://i.pinimg.com/originals/f6/16/95/f616951a920ed81bf230d258a2782fa7.jpg" class="w-full h-full object-cover" />
+                </div>
+
+                <div class="h-56 rounded-3xl overflow-hidden hover:scale-105 transition">
+                    <img src="https://i.pinimg.com/736x/e2/d1/8a/e2d18ad946d5d0d969ab8d800cdf96fe.jpg" class="w-full h-full object-cover" />
+                </div>
             </div>
         </div>
     </section>
@@ -651,36 +757,46 @@
         </div>
 
         <div class="mt-8 text-center">
-            <button onclick="for(let i=5;i<=8;i++){document.getElementById('productGrid').innerHTML += '<div class=\'rounded-3xl border border-white/10 bg-slate-900/80 p-4\'><div class=\'h-44 rounded-2xl bg-slate-800\'></div><h3 class=\'mt-4\'>New Product '+i+'</h3></div>'}"
+            <a onclick="for(let i=5;i<=8;i++){document.getElementById('productGrid').innerHTML += '<div class=\'rounded-3xl border border-white/10 bg-slate-900/80 p-4\'><div class=\'h-44 rounded-2xl bg-slate-800\'></div><h3 class=\'mt-4\'>New Product '+i+'</h3></div>'}"
                 class="rounded-2xl bg-white/10 px-8 py-4 font-semibold hover:bg-green-500/20">
-        Load More
-      </button>
+                Load More
+            </a>
         </div>
     </section>
+
     <!-- Payment Methods -->
     <section class="mx-auto mt-12 max-w-7xl px-4">
         <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
-            <div class="mb-5 flex items-center justify-between">
-                <h2 class="text-2xl font-bold">Secure Payment Methods
-                    <div class="mt-4 grid grid-cols-3 gap-3 md:grid-cols-6">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/BKash_Logo.svg/320px-BKash_Logo.svg.png" class="h-10 rounded-xl bg-white p-2">
-                        <img src="https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png" class="h-10 rounded-xl bg-white p-2">
-                        <img src="https://seeklogo.com/images/D/dutch-bangla-rocket-logo-3F0A14A5C4-seeklogo.com.png" class="h-10 rounded-xl bg-white p-2">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" class="h-10 rounded-xl bg-white p-2">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" class="h-10 rounded-xl bg-white p-2">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="h-10 rounded-xl bg-white p-2">
-                    </div>
-                </h2>
+            <div class="mb-6 flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-white">Secure Payment Methods</h2>
                 <span class="text-sm text-slate-400">100% Safe Checkout</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 md:grid-cols-6">
-                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">bKash</div>
-                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">Nagad</div>
-                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">Rocket</div>
-                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">Visa</div>
-                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">MasterCard</div>
-                <div class="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 text-lg font-semibold">PayPal</div>
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+                <a href="#" class="flex h-20 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-slate-900/70 px-4 text-lg font-semibold text-white transition hover:border-pink-400/50 hover:bg-slate-900 hover:text-pink-400">
+                    <img class="h-10 w-auto object-contain" src="https://www.logo.wine/a/logo/BKash/BKash-Icon2-Logo.wine.svg" alt="bKash Logo">
+                    <span>bKash</span>
+                </a>
+                <a href="#" class="flex h-20 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-slate-900/70 px-4 text-lg font-semibold text-white transition hover:border-green-400/50 hover:bg-slate-900 hover:text-green-400">
+                    <img class="h-10 w-auto object-contain" src="https://freelogopng.com/images/all_img/1679248787Nagad-Logo.png" alt="Nagad Logo">
+                    <span>Nagad</span>
+                </a>
+                <a href="#" class="flex h-20 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-slate-900/70 px-4 text-lg font-semibold text-white transition hover:border-orange-400/50 hover:bg-slate-900 hover:text-orange-400">
+                    <img class="h-10 w-auto object-contain" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDjucw4RnIp8JA6xLQ1QM_cKITpkdeX8yd0w&s" alt="Rocket Logo">
+                    <span>Rocket</span>
+                </a>
+                <a href="#" class="flex h-20 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-slate-900/70 px-4 text-lg font-semibold text-white transition hover:border-lime-400/50 hover:bg-slate-900 hover:text-lime-400">
+                    <img class="h-10 w-auto object-contain" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjyrgZITyr6hwVLiG70rQLSLmMBLVKhKcyKg&s" alt="Upay Logo">
+                    <span>Upay</span>
+                </a>
+                <a href="#" class="flex h-20 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-slate-900/70 px-4 text-lg font-semibold text-white transition hover:border-blue-400/50 hover:bg-slate-900 hover:text-blue-400">
+                    <img class="h-8 w-auto object-contain" src="https://d28wu8o6itv89t.cloudfront.net/images/Visadebitcardpng-1599584312349.png" alt="Visa Logo">
+                    <span>Visa Card</span>
+                </a>
+                <a href="#" class="flex h-20 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-slate-900/70 px-4 text-lg font-semibold text-white transition hover:border-red-400/50 hover:bg-slate-900 hover:text-red-400">
+                    <img class="h-8 w-auto object-contain" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard Logo">
+                    <span>MasterCard</span>
+                </a>
             </div>
         </div>
     </section>
@@ -737,75 +853,88 @@
     </footer>
 
     <!-- Fixed Bottom Navigation -->
-    <div class="fixed bottom-4 left-1/2 z-50 w-[95%] max-w-md -translate-y-1/2">
-        <div class="flex items-center justify-between rounded-full border border-white/10 bg-slate-900/90 px-4 py-3 shadow-2xl backdrop-blur-3xl">
-            <div class="flex items-center gap-5">
-                <button class="text-white/80">
-                    <span>🏠</span>
-                </button>
-                <button class="text-white/80">📂</button>
+    <!-- Bottom Fixed Navigation -->
+    <div class="fixed bottom-5 left-1/2 z-50 -translate-x-1/2">
+        <div class="relative flex items-center gap-3 rounded-full border border-white/10 bg-slate-900/90 px-5 py-3 shadow-2xl backdrop-blur-3xl">
+            <!-- Home -->
+            <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full text-lg text-orange-300 transition hover:bg-white/10">
+            🏠
+        </a>
 
-                <button class="relative -mt-10 flex h-16 w-16 items-center justify-center rounded-full bg-green-500 shadow-[0_0_0_8px_rgba(34,197,94,0.25)]">
-                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl text-green-500">🛒</span>
-                </button>
+            <!-- Category -->
+            <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full text-lg text-yellow-300 transition hover:bg-white/10">
+            📁
+        </a>
 
-                <button class="text-white/80">💬</button>
-                <button class="text-white/80">👤</button>
-            </div>
-        </div>
+            <!-- Center Cart Button -->
+            <a href="#" class="relative -mt-10 flex h-16 w-16 items-center justify-center rounded-full bg-green-500 shadow-[0_0_0_8px_rgba(34,197,94,0.20)] transition hover:scale-105">
 
-        <div id="bottomQuickMenu" class="mt-3 hidden space-y-3 rounded-3xl border border-white/10 bg-slate-900/95 p-4 backdrop-blur-3xl">
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>All Categories</span><span>📂</span>
-            </button>
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>Flash Sale</span><span>⚡</span>
-            </button>
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>Today's Deal</span><span>🔥</span>
-            </button>
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>Auctions</span><span>🏷️</span>
-            </button>
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>New Arrivals</span><span>🆕</span>
-            </button>
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>Best Sellers</span><span>⭐</span>
-            </button>
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>Top Brands</span><span>🏆</span>
-            </button>
-            <button class="flex w-full items-center justify-between rounded-2xl bg-white/5 px-5 py-4">
-                <span>Contact Us</span><span>📞</span>
-            </button>
+                <!-- Outer Glow -->
+                <span class="absolute inset-0 rounded-full border-4 border-green-300/40"></span>
+
+                <!-- Inner White Circle -->
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-2xl text-slate-500 shadow-inner">
+                🛒
+            </span>
+            </a>
+
+            <!-- Message -->
+            <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full text-lg text-slate-300 transition hover:bg-white/10">
+            💬
+        </a>
+
+            <!-- Profile -->
+            <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full text-lg text-purple-400 transition hover:bg-white/10">
+            👤
+        </a>
+
         </div>
     </div>
 
     <script>
         let offerSeconds = 3600;
+
         setInterval(() => {
             offerSeconds--;
+
             const h = Math.floor(offerSeconds / 3600);
             const m = Math.floor((offerSeconds % 3600) / 60);
             const s = offerSeconds % 60;
-            document.querySelectorAll('.offer-hours').forEach(e => e.textContent = String(h).padStart(2, '0'));
-            document.querySelectorAll('.offer-minutes').forEach(e => e.textContent = String(m).padStart(2, '0'));
-            document.querySelectorAll('.offer-seconds').forEach(e => e.textContent = String(s).padStart(2, '0'));
+
+            document.querySelectorAll('.offer-hours').forEach(e => {
+                e.textContent = String(h).padStart(2, '0');
+            });
+
+            document.querySelectorAll('.offer-minutes').forEach(e => {
+                e.textContent = String(m).padStart(2, '0');
+            });
+
+            document.querySelectorAll('.offer-seconds').forEach(e => {
+                e.textContent = String(s).padStart(2, '0');
+            });
         }, 1000);
 
         document.querySelectorAll('[data-slider]').forEach(slider => {
             const track = slider.querySelector('.slider-track');
             const cards = slider.querySelectorAll('.slide-card');
+            const nextBtn = slider.querySelector('.next-btn');
+            const prevBtn = slider.querySelector('.prev-btn');
+
             let index = 0;
-            slider.querySelector('.next-btn') ? .addEventListener('click', () => {
-                index = (index + 1) % cards.length;
-                track.style.transform = `translateX(-${index*100}%)`;
-            });
-            slider.querySelector('.prev-btn') ? .addEventListener('click', () => {
-                index = (index - 1 + cards.length) % cards.length;
-                track.style.transform = `translateX(-${index*100}%)`;
-            });
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    index = (index + 1) % cards.length;
+                    track.style.transform = `translateX(-${index * 100}%)`;
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    index = (index - 1 + cards.length) % cards.length;
+                    track.style.transform = `translateX(-${index * 100}%)`;
+                });
+            }
         });
     </script>
 </body>
